@@ -1,0 +1,197 @@
+# Trigger tambahan Espanso (9Router) — taruh file ini di folder yang sama dengan base.yml:
+#   .espanso/match/nine_router_triggers.yml
+# Lalu restart Espanso (atau tunggu auto-reload). Tidak perlu mengubah base.yml.
+#
+# Semua trigger AI di bawah ini memakai nine_router_expand.py (v2).
+# Sesuaikan dua path ini kalau lokasi Python / script di laptopmu berbeda.
+
+matches:
+  # --- Trigger lama dari base.yml, sudah dipindah ke sini (pakai 9Router) ---
+  # Kalau file ini sudah dipakai, base.yml boleh dihapus — tapi backup dulu
+  # (ganti nama jadi base.yml.bak) sebelum menghapus.
+
+  # Jawab/kerjakan apa pun isi clipboard (general)
+  - trigger: ":ai"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "general"
+
+  # Perbaiki typo/ejaan/tanda baca
+  - trigger: ":fix"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "fix"
+
+  # Terjemahkan ke Bahasa Inggris formal
+  - trigger: ":en"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "en"
+
+  # Terjemahkan ke Bahasa Arab
+  - trigger: ":ar"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "ar"
+
+  # Email (pindahan dari base.yml)
+  - trigger: ":em1"
+    replace: "emailkamu@mail.com"
+
+  - trigger: ":em2"
+    replace: "emailkamu2@mail.com"
+
+  # --- Trigger baru ---
+  # Terjemahkan bahasa apa pun -> Bahasa Indonesia (deteksi otomatis)
+  - trigger: ":id"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "id"
+
+  # Ringkas teks panjang jadi poin-poin inti
+  - trigger: ":sum"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "sum"
+
+  # Jelaskan dengan bahasa sederhana
+  - trigger: ":explain"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "explain"
+
+  # Tulis ulang jadi formal dan profesional
+  - trigger: ":formal"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "formal"
+
+  # Buatkan draf balasan email/chat dari poin-poin di clipboard
+  - trigger: ":reply"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "reply"
+
+  # Perpendek teks tanpa menghilangkan intinya
+  - trigger: ":short"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "short"
+
+  # Perpanjang dan jelaskan lebih detail
+  - trigger: ":expand"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "expand"
+
+  # Jelaskan kode/script di clipboard
+  - trigger: ":code"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "code"
+
+  # Ubah teks jadi daftar poin-poin
+  - trigger: ":bullets"
+    replace: "{{output}}"
+    backend: Clipboard
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
+            - "bullets"
+
+  # Tanggal hari ini format Indonesia (mengikuti bahasa Windows; contoh: 16 Desember 2026)
+  - trigger: ":tgl"
+    replace: "{{mytgl}}"
+    vars:
+      - name: mytgl
+        type: date
+        params:
+          format: "%d %B %Y"
