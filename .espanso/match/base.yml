@@ -189,9 +189,11 @@ matches:
 
   # Tanggal hari ini format Indonesia (mengikuti bahasa Windows; contoh: 16 Desember 2026)
   - trigger: ":tgl"
-    replace: "{{mytgl}}"
+    replace: "{{output}}"
     vars:
-      - name: mytgl
-        type: date
+      - name: output
+        type: script
         params:
-          format: "%d %B %Y"
+          args:
+            - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
+            - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\tanggal_id.py'
