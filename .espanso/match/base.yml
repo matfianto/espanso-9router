@@ -187,7 +187,7 @@ matches:
             - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\nine_router_expand.py'
             - "bullets"
 
-  # Tanggal hari ini format Indonesia (mengikuti bahasa Windows; contoh: 16 Desember 2026)
+  # Tanggal hari ini format Indonesia (script tanggal_id.py; contoh: 17 Desember 2026)
   - trigger: ":tgl"
     replace: "{{output}}"
     vars:
@@ -197,3 +197,25 @@ matches:
           args:
             - "C:/Users/Asus/.pyenv/pyenv-win/versions/3.12.0/python.exe"
             - 'C:\Users\Asus\Documents\Espanso-Win-Portable-x86_64\espanso-portable\.espanso\match\tanggal_id.py'
+
+  # Menampilkan seluruh daftar trigger beserta fungsinya
+  - trigger: ":help"
+    replace: |-
+      Daftar Trigger Espanso (AI via 9Router)
+      :ai — Jawab/kerjakan apa pun isi clipboard
+      :fix — Perbaiki typo, ejaan, tanda baca
+      :en — Terjemahkan ke Inggris formal
+      :ar — Terjemahkan ke Arab
+      :id — Terjemahkan dari bahasa apa pun ke Indonesia
+      :sum — Ringkas jadi poin-poin inti
+      :explain — Jelaskan dengan bahasa sederhana
+      :formal — Tulis ulang jadi formal dan profesional
+      :reply — Buatkan draf balasan email/chat yang sopan
+      :short — Perpendek teks
+      :expand — Perpanjang dan jelaskan lebih detail
+      :code — Jelaskan kode/script
+      :bullets — Ubah jadi daftar poin-poin
+      :em1 — Alamat email utama
+      :em2 — Alamat email kedua
+      :tgl — Tanggal hari ini (Bahasa Indonesia)
+      :help — Tampilkan daftar ini

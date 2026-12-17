@@ -1,6 +1,6 @@
 # Espanso + 9Router — Asisten AI di Mana Saja (Windows)
 
-Setup **Espanso portable** dengan 13 trigger AI dan 3 snippet biasa, yang bekerja di aplikasi apa saja di Windows: ketik trigger, teks yang sedang diseleksi langsung diolah AI dan diganti di tempat.
+Setup **Espanso portable** dengan 13 trigger AI, 3 snippet biasa, dan 1 trigger bantuan (`:help`), yang bekerja di aplikasi apa saja di Windows: ketik trigger, teks yang sedang diseleksi langsung diolah AI dan diganti di tempat.
 
 AI-nya bukan lewat satu layanan saja — semua request dikirim ke **[9Router](https://github.com/9router/9router)** (self-hosted, OpenAI-compatible) yang di dalamnya sudah diatur combo *"utama"* berisi **5 provider gratis dengan fallback otomatis**: Groq → Gemini → OpenRouter → HowToFix → Token Harbor. Kalau provider pertama mengembalikan jawaban kosong atau error, combo otomatis mencoba provider berikutnya. Kalau combo gagal total, script mencoba model Gemini langsung sebagai cadangan terakhir.
 
@@ -35,6 +35,7 @@ AI-nya bukan lewat satu layanan saja — semua request dikirim ke **[9Router](ht
 | `:em1` | Alamat email utama |
 | `:em2` | Alamat email kedua |
 | `:tgl` | Tanggal hari ini dalam format Indonesia (mis. `16 Desember 2026`) |
+| `:help` | Tampilkan seluruh daftar trigger beserta fungsinya |
 
 > **Catatan privasi:** `:em1` dan `:em2` di repo ini berisi alamat email pemilik repo. Kalau kamu fork repo ini, ganti dulu dengan emailmu sendiri di `.espanso/match/base.yml`.
 
@@ -55,7 +56,7 @@ Ketik :id  →  Espanso menjalankan nine_router_expand.py dengan argumen "id"
 
 Peran masing-masing file:
 
-- **`.espanso/match/base.yml`** — semua 16 trigger. File ini hanya mendefinisikan *trigger apa menjalankan script dengan argumen apa*. Espanso otomatis memuat semua file YAML di folder `match/`, jadi file ini satu-satunya file match yang dipakai (selain paket emoji).
+- **`.espanso/match/base.yml`** — semua 17 trigger. File ini hanya mendefinisikan *trigger apa menjalankan script dengan argumen apa*. Espanso otomatis memuat semua file YAML di folder `match/`, jadi file ini satu-satunya file match yang dipakai (selain paket emoji).
 - **`.espanso/match/nine_router_expand.py`** — otak dari semua trigger AI. Di dalamnya ada fungsi `system_instruction_for(mode)` yang mengubah kode mode pendek (`id`, `en`, `sum`, ...) menjadi instruksi sistem lengkap yang dikirim ke AI. Juga berisi logika request ke 9Router, timeout, dan fallback.
 - **`.espanso/match/packages/all-emojis/`** — paket emoji bawaan Espanso (trigger `:nama_emoji:`).
 - **`.espanso/config/default.yml`** — konfigurasi global Espanso (bawaan, belum diubah).
@@ -120,8 +121,9 @@ Hasil AI **menimpa clipboard** — simpan dulu teks aslinya kalau masih dibutuhk
     ├── config/
     │   └── default.yml               # Konfigurasi global Espanso (bawaan)
     └── match/
-        ├── base.yml                  # 16 trigger (13 AI + 3 snippet)
+        ├── base.yml                  # 17 trigger (13 AI + 3 snippet + :help)
         ├── nine_router_expand.py     # Script AI: request ke 9Router + fallback
+        ├── tanggal_id.py             # Script tanggal Indonesia untuk :tgl
         └── packages/
             └── all-emojis/           # Paket emoji bawaan Espanso
 ```
